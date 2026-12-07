@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yves Prudent Irambona — Infrastructure &amp; Network</title>
+<meta name="description" content="Portfolio d’Yves Prudent Irambona : administrateur réseaux et systèmes, cybersécurité. / Network & systems administrator, cybersecurity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+/* ---------- Design tokens ---------- */
+:root{--bg:#07080b;--fg:#f4f5f7;--mut:#8b8f99;--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.04);--glow:rgba(190,210,255,.30);--node:255,255,255;--mono:'JetBrains Mono',ui-monospace,monospace}
+[data-theme=light]{--bg:#f6f7f9;--fg:#0b0c10;--mut:#5d6270;--line:rgba(0,0,0,.1);--card:rgba(0,0,0,.035);--glow:rgba(90,120,255,.22);--node:20,24,40}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.65;overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+section{padding:120px 6vw;max-width:1200px;margin:auto}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;color:var(--mut);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;display:block}
+.sub{color:var(--mut);max-width:60ch;margin-bottom:48px}
+
+/* ---------- Loader (touche unique : séquence terminal réseau) ---------- */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.9rem;transition:opacity .7s,visibility .7s}
+#loader.off{opacity:0;visibility:hidden}
+#loader pre{color:var(--fg);min-width:min(420px,86vw)}
+#loader i{display:inline-block;width:8px;height:1em;background:var(--fg);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- Navigation ---------- */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:6px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+nav a,nav button{font:500 .82rem Inter,sans-serif;color:var(--mut);padding:7px 13px;border-radius:999px;background:none;border:0;cursor:pointer;transition:.25s}
+nav a:hover,nav button:hover{color:var(--fg);background:var(--card)}
+@media(max-width:760px){nav .lk{display:none}}
+
+/* ---------- Hero ---------- */
+#hero{position:relative;min-height:100vh;max-width:none;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.orb{position:absolute;width:60vmax;height:60vmax;left:50%;top:40%;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--glow),transparent 62%);filter:blur(40px);pointer-events:none}
+.hero-in{position:relative;max-width:900px}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;color:var(--mut);border:1px solid var(--line);padding:6px 14px;border-radius:999px;background:var(--card);margin-bottom:28px}
+.tag b{width:7px;height:7px;border-radius:50%;background:#3ddc97;box-shadow:0 0 10px #3ddc97}
+h1{font-size:clamp(2.6rem,8.5vw,6.2rem);font-weight:700;letter-spacing:-.045em;line-height:1.02;background:linear-gradient(180deg,var(--fg) 30%,var(--mut));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin-top:22px;font-size:clamp(1rem,2.2vw,1.35rem);color:var(--mut)}
+.slogan{margin:18px auto 0;max-width:46ch;font-size:1.05rem}
+.cta{margin-top:38px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:13px 26px;border-radius:999px;font-weight:500;font-size:.92rem;border:1px solid var(--line);transition:.3s;cursor:pointer;font-family:inherit;color:var(--fg);background:var(--card)}
+.btn.p{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px -8px var(--glow)}
+.stats{display:flex;gap:clamp(24px,6vw,64px);justify-content:center;margin-top:64px;flex-wrap:wrap}
+.stats div{text-align:center}.stats strong{display:block;font-size:2rem;font-weight:600}.stats span{font-size:.78rem;color:var(--mut)}
+
+/* ---------- Cartes (glassmorphism + glow qui suit la souris) ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{position:relative;padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--card);backdrop-filter:blur(10px);overflow:hidden;transition:transform .35s,border-color .35s;box-shadow:0 20px 50px -30px rgba(0,0,0,.6)}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),var(--glow),transparent 60%);opacity:0;transition:opacity .35s}
+.card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--fg) 30%,transparent)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card h3{font-size:1.1rem;font-weight:600;margin:10px 0 8px}
+.card p{color:var(--mut);font-size:.93rem}
+.num{font-family:var(--mono);font-size:.75rem;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:.78rem;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--fg);background:var(--card);transition:.25s}
+.chip:hover{border-color:var(--fg);transform:translateY(-2px)}
+
+/* ---------- À propos ---------- */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.about p+p{margin-top:16px}
+.about p{color:var(--mut)}.about p:first-child{color:var(--fg);font-size:1.15rem}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+
+/* ---------- Parcours ---------- */
+.tl{border-left:1px solid var(--line);margin-left:6px}
+.item{position:relative;padding:0 0 40px 32px}
+.item::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--fg);box-shadow:0 0 14px var(--glow)}
+.item small{font-family:var(--mono);color:var(--mut);font-size:.76rem}
+.item h3{font-size:1.1rem;font-weight:600;margin:4px 0 2px}
+.item em{font-style:normal;color:var(--mut);font-size:.9rem}
+.item p{color:var(--mut);margin-top:8px;max-width:68ch;font-size:.93rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}@media(max-width:800px){.two{grid-template-columns:1fr}}
+
+/* ---------- Contact ---------- */
+form{display:grid;gap:12px}
+input,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;outline:0;transition:.25s}
+input:focus,textarea:focus{border-color:var(--fg);box-shadow:0 0 0 4px var(--glow)}
+textarea{min-height:130px;resize:vertical}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+footer{text-align:center;padding:40px 6vw;color:var(--mut);font-size:.82rem;border-top:1px solid var(--line)}
+
+/* ---------- Animations au scroll ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="loader"><pre id="boot"></pre></div>
+
+<nav>
+  <a class="lk" href="#about" data-fr="À propos" data-en="About"></a>
+  <a class="lk" href="#skills" data-fr="Compétences" data-en="Skills"></a>
+  <a class="lk" href="#projects" data-fr="Projets" data-en="Projects"></a>
+  <a class="lk" href="#experience" data-fr="Parcours" data-en="Journey"></a>
+  <a href="#contact" data-fr="Contact" data-en="Contact"></a>
+  <button id="lang" aria-label="Langue / Language">EN</button>
+  <button id="theme" aria-label="Thème / Theme">◐</button>
+</nav>
+
+<header id="hero">
+  <canvas id="net"></canvas><div class="orb"></div>
+  <div class="hero-in" id="heroin">
+    <span class="tag"><b></b><span data-fr="Disponible · Gatineau, QC" data-en="Available · Gatineau, QC"></span></span>
+    <h1>Yves Prudent<br>Irambona</h1>
+    <p class="role" data-fr="Administrateur Réseaux &amp; Systèmes · Étudiant en cybersécurité (maîtrise)" data-en="Network &amp; Systems Administrator · Cybersecurity Master’s student"></p>
+    <p class="slogan" data-fr="Je conçois des infrastructures sûres, résilientes et prêtes pour demain." data-en="I build secure, resilient infrastructure that’s ready for what’s next."></p>
+    <div class="cta">
+      <a class="btn p" href="#projects" data-fr="Voir mes projets" data-en="View my work"></a>
+      <a class="btn" href="#contact" data-fr="Me contacter" data-en="Get in touch"></a>
+    </div>
+    <div class="stats">
+      <div><strong data-n="10">0</strong><span data-fr="ans d’expérience" data-en="years of experience"></span></div>
+      <div><strong data-n="28">0</strong><span data-fr="agences migrées en SD-WAN" data-en="branches moved to SD-WAN"></span></div>
+      <div><strong data-n="4">0</strong><span data-fr="langues parlées" data-en="languages spoken"></span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <span class="eyebrow reveal">01 — <span data-fr="À propos" data-en="About"></span></span>
+  <div class="about reveal">
+    <div>
+      <p data-fr="Plus de 10 ans à concevoir, administrer et moderniser des infrastructures informatiques d’entreprise : Microsoft, réseaux Cisco et Fortinet, virtualisation et sécurité." data-en="Over 10 years designing, managing and modernizing enterprise IT infrastructure: Microsoft, Cisco and Fortinet networking, virtualization and security."></p>
+      <p data-fr="J’ai participé à des projets d’envergure : consolidation Active Directory multi-sites, refonte LAN/WAN, migration DMVPN vers SD-WAN, plateformes VMware et reprise après sinistre. Plus récemment, j’ai soutenu Statistique Canada pendant le Recensement 2026." data-en="I’ve contributed to large-scale projects: multi-site Active Directory consolidation, LAN/WAN refresh, DMVPN to SD-WAN migration, VMware platforms and disaster recovery. Most recently, I supported Statistics Canada during the 2026 Census."></p>
+      <p data-fr="Vision : une infrastructure fiable, segmentée et automatisée, au service de la croissance de l’entreprise. Je poursuis actuellement une formation de maîtrise en cybersécurité." data-en="Vision: reliable, segmented and automated infrastructure that supports business growth. I’m currently pursuing Master’s-level training in cybersecurity."></p>
+    </div>
+    <div class="card">
+      <span class="num" data-fr="LANGUES" data-en="LANGUAGES"></span>
+      <div class="chips"><span class="chip" data-fr="Français" data-en="French"></span><span class="chip">Kirundi</span><span class="chip">Swahili</span><span class="chip" data-fr="Anglais" data-en="English"></span></div>
+      <span class="num" style="display:block;margin-top:24px" data-fr="CERTIFICATIONS" data-en="CERTIFICATIONS"></span>
+      <div class="chips"><span class="chip">MongoDB for SQL Experts</span><span class="chip">Intro to AI &amp; Vector Search</span><span class="chip" data-fr="Qu’est-ce que le cryptage ?" data-en="What is encryption?"></span><span class="chip" data-fr="Gouvernance de l’Internet" data-en="Internet Governance"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <span class="eyebrow reveal">02 — <span data-fr="Compétences" data-en="Skills"></span></span>
+  <h2 class="reveal" data-fr="Ma stack technique" data-en="My tech stack"></h2>
+  <p class="sub reveal" data-fr="Des outils d’entreprise que j’ai déployés et exploités en production." data-en="Enterprise tools I’ve deployed and run in production."></p>
+  <div class="grid" id="skillgrid"></div>
+</section>
+
+<section id="projects">
+  <span class="eyebrow reveal">03 — <span data-fr="Projets" data-en="Projects"></span></span>
+  <h2 class="reveal" data-fr="Réalisations marquantes" data-en="Key projects"></h2>
+  <p class="sub reveal" data-fr="Projets menés à la Banque de Crédit de Bujumbura (BCB)." data-en="Projects delivered at Banque de Crédit de Bujumbura (BCB)."></p>
+  <div class="grid" id="projgrid"></div>
+</section>
+
+<section id="experience">
+  <span class="eyebrow reveal">04 — <span data-fr="Parcours" data-en="Journey"></span></span>
+  <h2 class="reveal" data-fr="Expérience &amp; formation" data-en="Experience &amp; education"></h2>
+  <div class="two" style="margin-top:40px">
+    <div class="tl" id="exp"></div>
+    <div class="tl" id="edu"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <span class="eyebrow reveal">05 — Contact</span>
+  <h2 class="reveal" data-fr="Travaillons ensemble" data-en="Let’s work together"></h2>
+  <p class="sub reveal" data-fr="Un poste, une mission, une question ? Écrivez-moi." data-en="A role, a project, a question? Drop me a line."></p>
+  <div class="two reveal">
+    <form id="cf">
+      <input id="fn" required data-ph-fr="Votre nom" data-ph-en="Your name">
+      <input id="fe" type="email" required data-ph-fr="Votre courriel" data-ph-en="Your email">
+      <textarea id="fm" required data-ph-fr="Votre message" data-ph-en="Your message"></textarea>
+      <button class="btn p" type="submit" data-fr="Envoyer" data-en="Send"></button>
+    </form>
+    <div>
+      <p style="color:var(--mut)" data-fr="Le formulaire ouvre votre application de courriel avec le message prêt à envoyer." data-en="The form opens your email app with the message ready to send."></p>
+      <div class="soc">
+        <a class="btn" href="https://www.linkedin.com/in/yves-prudentiram" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/YP0304" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="mailto:yveepru5@gmail.com">Email ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Yves Prudent Irambona · Gatineau, Québec</footer>
+
+<script>
+/* ============ Données bilingues ============ */
+const SKILLS=[
+ ["Réseau","Networking",["Cisco Catalyst","Cisco Nexus","SD-WAN","DMVPN","LAN / WAN","FortiGate","FortiManager"]],
+ ["Sécurité","Security",["Cisco ISE","Firepower FMC","Fortinet","Segmentation","Contrôle d’accès"]],
+ ["Systèmes","Systems",["Windows Server","Active Directory","DNS / DHCP / GPO","Exchange 2019","Exchange Online","Linux"]],
+ ["Virtualisation & stockage","Virtualization & storage",["VMware vSphere","vCenter","SCVMM","Dell PowerEdge","Dell EMC Unity / VNX","ExaGrid","Veeam","SAN"]],
+ ["Supervision","Monitoring",["SolarWinds","Cisco Prime"]],
+ ["Support & données","Support & data",["Niveau 2 / 3","Documentation","Analyse de données","MongoDB"]]
+];
+const PROJ=[
+ ["Refonte du réseau du centre de données","Data center network redesign","Remplacement des pare-feu Cisco ASA par des clusters haute disponibilité Cisco Firepower et FortiGate.","Replaced Cisco ASA firewalls with high-availability Cisco Firepower and FortiGate clusters.",["Firepower","FortiGate","HA"]],
+ ["Modernisation du cœur de réseau","Core network modernization","Migration vers Cisco Nexus 9300 et Catalyst 9000 pour plus de performance et de résilience.","Migration to Cisco Nexus 9300 and Catalyst 9000 for higher performance and resilience.",["Nexus 9300","Catalyst 9000"]],
+ ["WAN : DMVPN vers SD-WAN","WAN: DMVPN to SD-WAN","Migration du WAN de l’entreprise vers Fortinet SD-WAN sur 28 agences, avec gestion centralisée FortiManager.","Migrated the enterprise WAN to Fortinet SD-WAN across 28 branches with centralized FortiManager.",["SD-WAN","FortiManager","28 agences"]],
+ ["Plateforme VMware","VMware platform","Nouvelle plateforme vSphere : 3 hôtes Dell PowerEdge R740, stockage Dell EMC Unity 480F et sauvegarde ExaGrid.","New vSphere platform: three Dell PowerEdge R740 hosts, Dell EMC Unity 480F storage and ExaGrid backup.",["vSphere","R740","Unity 480F"]],
+ ["Reprise après sinistre (DR)","Disaster recovery (DR)","Plateforme DR avec VMware, Dell PowerEdge R730, Dell EMC VNX5200 et réplication Veeam.","DR platform built on VMware, Dell PowerEdge R730, Dell EMC VNX5200 and Veeam replication.",["Veeam","VNX5200","DR"]],
+ ["Accès sécurisé : ACS vers ISE","Secure access: ACS to ISE","Migration de Cisco ACS vers Cisco ISE pour centraliser, sécuriser et auditer les accès aux équipements réseau.","Migrated Cisco ACS to Cisco ISE to centralize, secure and audit administrative access to network devices.",["Cisco ISE","AAA","Audit"]],
+ ["Consolidation Active Directory","Active Directory consolidation","Nouveau plan d’adressage IP, préparation des migrations de serveurs et passage à Exchange 2019 en architecture hybride.","New IP addressing scheme, server migration prep and move to Exchange 2019 with a hybrid architecture.",["Active Directory","Exchange 2019","IPAM"]],
+ ["Supervision centralisée","Centralized monitoring","Déploiement de Cisco Prime Infrastructure et SolarWinds pour superviser l’ensemble de l’infrastructure.","Deployed Cisco Prime Infrastructure and SolarWinds to monitor the whole infrastructure.",["SolarWinds","Cisco Prime"]]
+];
+const EXP=[
+ ["avr. – juil. 2026","Apr – Jul 2026","Intervieweur au soutien à la collecte (bilingue)","Collection Support Interviewer (Bilingual)","Statistique Canada","Entrevues téléphoniques pour des enquêtes nationales, suivi des non-réponses, respect strict de la confidentialité et de la sécurité de l’information fédérale.","Telephone interviews for national surveys, non-response follow-up, strict adherence to federal privacy and information security requirements."],
+ ["janv. 2026 – présent","Jan 2026 – Present","Opérateur de production","Production Operator","flirt · Gatineau","Surveillance d’équipements automatisés, contrôle qualité, diagnostic de premier niveau et application des règles de santé-sécurité.","Monitoring automated equipment, quality checks, first-level diagnostics and health & safety procedures."],
+ ["oct. 2023 – sept. 2025","Oct 2023 – Sep 2025","Responsable Infrastructure & Réseau","Infrastructure & Network Manager","BCB · Bujumbura","Disponibilité et performance de l’infrastructure, du réseau et de la sécurité ; pilotage des projets Microsoft, VMware, Cisco et Fortinet ; encadrement technique de l’équipe.","Availability and performance of infrastructure, network and security; led Microsoft, VMware, Cisco and Fortinet projects; technical guidance for the team."],
+ ["déc. 2019 – oct. 2023","Dec 2019 – Oct 2023","Administrateur Systèmes & Réseaux","Systems & Network Administrator","BCB · Bujumbura","Windows Server, Active Directory, DNS, DHCP, GPO, Linux, équipements Cisco et Fortinet, support niveaux 2 et 3, documentation technique.","Windows Server, Active Directory, DNS, DHCP, GPO, Linux, Cisco and Fortinet gear, Level 2/3 support, technical documentation."],
+ ["févr. 2016 – juin 2017","Feb 2016 – Jun 2017","Technicien support informatique","IT Support Technician","National Telecommunications Office","Installation de réseaux LAN/WAN cuivre et fibre optique, dépannage et maintenance préventive.","LAN/WAN installation on copper and fiber, troubleshooting and preventive maintenance."]
+];
+const EDU=[
+ ["en cours","ongoing","Formation de maîtrise en cybersécurité","Master’s-level training in cybersecurity","","",""],
+ ["déc. 2025 – mars 2026","Dec 2025 – Mar 2026","Analyste de données (CS niveau 5)","Data Analyst (Level 5 specialization)","NPower Canada","",""],
+ ["2017 – 2019","2017 – 2019","Maîtrise, Réseaux informatiques et télécommunications","Master’s, Computer Networks & Telecommunications","ESGIS · Cotonou, Bénin","",""],
+ ["2012 – 2017","2012 – 2017","Baccalauréat en informatique","Bachelor’s, Computer Science","Great Lakes University of Burundi","",""]
+];
+
+/* ============ Rendu ============ */
+const a=(f,e)=>`data-fr="${f}" data-en="${e}"`;
+const $=s=>document.querySelector(s);
+$('#skillgrid').innerHTML=SKILLS.map((s,i)=>`<div class="card reveal"><span class="num">0${i+1}</span><h3 ${a(s[0],s[1])}></h3><div class="chips">${s[2].map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('');
+$('#projgrid').innerHTML=PROJ.map((p,i)=>`<div class="card reveal"><span class="num">P·0${i+1}</span><h3 ${a(p[0],p[1])}></h3><p ${a(p[2],p[3])}></p><div class="chips">${p[4].map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('');
+const tl=l=>l.map(x=>`<div class="item reveal"><small ${a(x[0],x[1])}></small><h3 ${a(x[2],x[3])}></h3><em>${x[4]}</em>${x[5]?`<p ${a(x[5],x[6])}></p>`:''}</div>`).join('');
+$('#exp').innerHTML=tl(EXP);$('#edu').innerHTML=tl(EDU);
+$('#yr').textContent=new Date().getFullYear();
+
+/* ============ Langue FR/EN ============ */
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-fr]').forEach(el=>el.innerHTML=el.dataset[l]);
+  document.querySelectorAll('[data-ph-fr]').forEach(el=>el.placeholder=el.dataset['ph'+(l=='fr'?'Fr':'En')]);
+  $('#lang').textContent=l=='fr'?'EN':'FR';
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+let saved='fr';try{saved=localStorage.getItem('lang')||(navigator.language.startsWith('en')?'en':'fr')}catch(e){}
+setLang(saved);
+$('#lang').onclick=()=>setLang(document.documentElement.lang=='fr'?'en':'fr');
+
+/* ============ Thème clair/sombre ============ */
+$('#theme').onclick=()=>{const r=document.documentElement,t=r.dataset.theme=='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+
+/* ============ Loader : séquence terminal ============ */
+const lines=['$ ping yves-prudent.irambona','reply from 10.0.0.1 · 4 ms','$ ssh --secure portfolio','authentification ... OK ✓','chargement du portfolio'];
+let li=0,ci=0,out='';const boot=$('#boot');
+(function type(){
+  if(li>=lines.length){setTimeout(()=>$('#loader').classList.add('off'),350);return}
+  if(ci<lines[li].length){boot.innerHTML=out+lines[li].slice(0,++ci)+'<i></i>';setTimeout(type,18)}
+  else{out+=lines[li]+'\n';li++;ci=0;setTimeout(type,160)}
+})();
+setTimeout(()=>$('#loader').classList.add('off'),4000);
+
+/* ============ Animations au scroll + compteurs ============ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-n]').forEach(el=>{
+  const n=+el.dataset.n,t0=performance.now()+1500;
+  (function step(t){const p=Math.min(Math.max((t-t0)/1400,0),1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(n==10?'+':'');if(p<1)requestAnimationFrame(step)})(performance.now());
+});
+
+/* ============ Glow qui suit la souris sur les cartes ============ */
+document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+
+/* ============ Parallaxe du hero ============ */
+addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight*1.2){$('#heroin').style.transform=`translateY(${y*.25}px)`;$('#heroin').style.opacity=1-y/(innerHeight*.9);document.querySelector('.orb').style.transform=`translate(-50%,calc(-50% + ${y*.4}px))`}},{passive:true});
+
+/* ============ Réseau de nœuds interactif (canvas) ============ */
+(function(){
+  const cv=$('#net'),cx=cv.getContext('2d');let W,H,pts=[],m={x:-999,y:-999};
+  const init=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;const n=Math.min(90,Math.floor(W*H/16000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
+  addEventListener('resize',init);init();
+  cv.parentElement.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
+  cv.parentElement.addEventListener('mouseleave',()=>{m.x=m.y=-999});
+  (function draw(){
+    const col=getComputedStyle(document.documentElement).getPropertyValue('--node').trim();
+    cx.clearRect(0,0,W,H);
+    pts.forEach((p,i)=>{
+      p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy);if(d<160){p.x+=dx*.012;p.y+=dy*.012}
+      cx.fillStyle=`rgba(${col},.55)`;cx.beginPath();cx.arc(p.x,p.y,1.6,0,6.3);cx.fill();
+      for(let j=i+1;j<pts.length;j++){const q=pts[j],l=Math.hypot(p.x-q.x,p.y-q.y);if(l<130){cx.strokeStyle=`rgba(${col},${.16*(1-l/130)})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+      if(d<170){cx.strokeStyle=`rgba(${col},${.35*(1-d/170)})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(m.x,m.y);cx.stroke()}
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* ============ Formulaire → mailto ============ */
+$('#cf').onsubmit=e=>{e.preventDefault();const s=encodeURIComponent('Portfolio — '+$('#fn').value);const b=encodeURIComponent($('#fm').value+'\n\n— '+$('#fn').value+' ('+$('#fe').value+')');location.href='mailto:yveepru5@gmail.com?subject='+s+'&body='+b};
+</script>
+</body>
+</html>
