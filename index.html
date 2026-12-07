@@ -104,6 +104,7 @@ footer{text-align:center;padding:40px 6vw;color:var(--mut);font-size:.82rem;bord
   <a class="lk" href="#about" data-fr="À propos" data-en="About"></a>
   <a class="lk" href="#skills" data-fr="Compétences" data-en="Skills"></a>
   <a class="lk" href="#projects" data-fr="Projets" data-en="Projects"></a>
+  <a class="lk" href="#academic" data-fr="Académique" data-en="Academic"></a>
   <a class="lk" href="#experience" data-fr="Parcours" data-en="Journey"></a>
   <a href="#contact" data-fr="Contact" data-en="Contact"></a>
   <button id="lang" aria-label="Langue / Language">EN</button>
@@ -160,8 +161,15 @@ footer{text-align:center;padding:40px 6vw;color:var(--mut);font-size:.82rem;bord
   <div class="grid" id="projgrid"></div>
 </section>
 
+<section id="academic">
+  <span class="eyebrow reveal">04 — <span data-fr="Projets académiques" data-en="Academic projects"></span></span>
+  <h2 class="reveal" data-fr="Travaux de maîtrise en cybersécurité" data-en="Cybersecurity master’s work"></h2>
+  <p class="sub reveal" data-fr="Projets réalisés dans le cadre de ma maîtrise à l’UQO." data-en="Projects completed during my master’s at UQO."></p>
+  <div class="grid" id="acadgrid"></div>
+</section>
+
 <section id="experience">
-  <span class="eyebrow reveal">04 — <span data-fr="Parcours" data-en="Journey"></span></span>
+  <span class="eyebrow reveal">05 — <span data-fr="Parcours" data-en="Journey"></span></span>
   <h2 class="reveal" data-fr="Expérience &amp; formation" data-en="Experience &amp; education"></h2>
   <div class="two" style="margin-top:40px">
     <div class="tl" id="exp"></div>
@@ -170,7 +178,7 @@ footer{text-align:center;padding:40px 6vw;color:var(--mut);font-size:.82rem;bord
 </section>
 
 <section id="contact">
-  <span class="eyebrow reveal">05 — Contact</span>
+  <span class="eyebrow reveal">06 — Contact</span>
   <h2 class="reveal" data-fr="Travaillons ensemble" data-en="Let’s work together"></h2>
   <p class="sub reveal" data-fr="Un poste, une mission, une question ? Écrivez-moi." data-en="A role, a project, a question? Drop me a line."></p>
   <div class="two reveal">
@@ -213,6 +221,12 @@ const PROJ=[
  ["Consolidation Active Directory","Active Directory consolidation","Nouveau plan d’adressage IP, préparation des migrations de serveurs et passage à Exchange 2019 en architecture hybride.","New IP addressing scheme, server migration prep and move to Exchange 2019 with a hybrid architecture.",["Active Directory","Exchange 2019","IPAM"]],
  ["Supervision centralisée","Centralized monitoring","Déploiement de Cisco Prime Infrastructure et SolarWinds pour superviser l’ensemble de l’infrastructure.","Deployed Cisco Prime Infrastructure and SolarWinds to monitor the whole infrastructure.",["SolarWinds","Cisco Prime"]]
 ];
+const ACAD=[
+ ["Enquête forensique : image disque et captures réseau","Forensic investigation: disk image and network captures","Enquête sur un cas simulé : vérification de l’intégrité des preuves par empreintes MD5, récupération de fichiers (images, documents texte et Office) depuis l’image d’une clé USB avec Autopsy, FTK Imager et HxD, analyse de captures réseau dans Wireshark avec filtres FTP, puis corrélation des traces de la clé et du réseau pour reconstituer les faits.","Investigation of a simulated case: evidence integrity checked with MD5 hashes, file recovery (images, text and Office documents) from a USB disk image using Autopsy, FTK Imager and HxD, network capture analysis in Wireshark with FTP filters, then correlation of USB and network traces to reconstruct events.",["Autopsy","FTK Imager","HxD","Wireshark","MD5","PowerShell"],"Forensique numérique avancée et réponse aux incidents","Advanced Digital Forensics and Incident Response"],
+ ["Détection d’intrusions : régression logistique et SVM","Intrusion detection: logistic regression and SVM","Classification binaire (trafic normal ou attaque) sur le jeu NSL-KDD (125 973 connexions). Comparaison de la régression logistique et de SVM (noyaux linéaire, RBF, polynomial), avec validation croisée et optimisation d’hyperparamètres. Meilleur résultat en validation croisée : SVM RBF, 96,8 % d’exactitude et 98,7 % de rappel.","Binary classification (normal vs. attack) on the NSL-KDD dataset (125,973 connections). Compared logistic regression and SVM (linear, RBF, polynomial kernels) using cross-validation and hyperparameter tuning. Best cross-validated result: RBF SVM with 96.8% accuracy and 98.7% recall.",["Python","scikit-learn","SVM","NSL-KDD"],"Méthodes avancées en cybersécurité basée sur l’IA","Advanced AI-Based Cybersecurity Methods"],
+ ["Arbres de décision et Random Forest sur NSL-KDD","Decision trees and Random Forest on NSL-KDD","Détection binaire et classification multiclasse en cinq familles d’attaques. Prétraitement (OneHotEncoder), analyse du déséquilibre des classes, des matrices de confusion et du surapprentissage : les modèles atteignent près de 100 % à l’entraînement mais environ 78 à 82 % au test, avec des pistes d’amélioration (profondeur limitée, GridSearchCV, rééquilibrage).","Binary detection and five-family multiclass classification. Preprocessing (OneHotEncoder), class imbalance, confusion matrices and overfitting analysis: models reach near 100% on training data but about 78–82% on test data, with improvement paths (depth limits, GridSearchCV, rebalancing).",["Python","Decision Tree","Random Forest","Google Colab"],"Méthodes avancées en cybersécurité basée sur l’IA","Advanced AI-Based Cybersecurity Methods"],
+ ["Renseignement en sources ouvertes : Maltego et Shodan","Open-source intelligence: Maltego and Shodan","Travail d’équipe : installation de Maltego sur Kali Linux, tutoriels Maltego et Shodan, puis évaluation de l’exposition publique de deux organisations (domaines, DNS, services exposés) dans un cadre éthique strict, avec signalement responsable d’un risque détecté.","Team project: Maltego setup on Kali Linux, Maltego and Shodan tutorials, then assessment of two organizations’ public exposure (domains, DNS, exposed services) under strict ethical rules, with responsible disclosure of a risk found.",["Maltego","Shodan","OSINT","Kali Linux"],"CYB6033 · Renseignement sur les cybermenaces","CYB6033 · Cyber Threat Intelligence"]
+];
 const EXP=[
  ["avr. – juil. 2026","Apr – Jul 2026","Intervieweur au soutien à la collecte (bilingue)","Collection Support Interviewer (Bilingual)","Statistique Canada","Entrevues téléphoniques pour des enquêtes nationales, suivi des non-réponses, respect strict de la confidentialité et de la sécurité de l’information fédérale.","Telephone interviews for national surveys, non-response follow-up, strict adherence to federal privacy and information security requirements."],
  ["janv. 2026 – présent","Jan 2026 – Present","Opérateur de production","Production Operator","flirt · Gatineau","Surveillance d’équipements automatisés, contrôle qualité, diagnostic de premier niveau et application des règles de santé-sécurité.","Monitoring automated equipment, quality checks, first-level diagnostics and health & safety procedures."],
@@ -221,7 +235,7 @@ const EXP=[
  ["févr. 2016 – juin 2017","Feb 2016 – Jun 2017","Technicien support informatique","IT Support Technician","National Telecommunications Office","Installation de réseaux LAN/WAN cuivre et fibre optique, dépannage et maintenance préventive.","LAN/WAN installation on copper and fiber, troubleshooting and preventive maintenance."]
 ];
 const EDU=[
- ["En cours","In progress","Maîtrise en informatique – Concentration en cybersécurité","Master’s in Computer Science – Cybersecurity concentration","Université du Québec en Outaouais (UQO)","",""],
+ ["En cours","In progress","Maîtrise en informatique – Concentration en cybersécurité","Master’s in Computer Science – Cybersecurity concentration","Université du Québec en Outaouais (UQO)","Cours : Forensique numérique avancée et réponse aux incidents ; CYB6033 – Renseignement sur les cybermenaces et analyse de risques de cyberattaques ; Méthodes avancées en cybersécurité basée sur l’intelligence artificielle.","Courses: Advanced Digital Forensics and Incident Response; CYB6033 – Cyber Threat Intelligence and Cyberattack Risk Analysis; Advanced AI-Based Cybersecurity Methods."],
  ["déc. 2025 – mars 2026","Dec 2025 – Mar 2026","Analyste de données (CS niveau 5)","Data Analyst (Level 5 specialization)","NPower Canada","",""],
  ["2017 – 2019","2017 – 2019","Maîtrise, Réseaux informatiques et télécommunications","Master’s, Computer Networks & Telecommunications","ESGIS · Cotonou, Bénin","",""],
  ["2012 – 2017","2012 – 2017","Baccalauréat en informatique","Bachelor’s, Computer Science","Great Lakes University of Burundi","",""]
@@ -232,6 +246,7 @@ const a=(f,e)=>`data-fr="${f}" data-en="${e}"`;
 const $=s=>document.querySelector(s);
 $('#skillgrid').innerHTML=SKILLS.map((s,i)=>`<div class="card reveal"><span class="num">0${i+1}</span><h3 ${a(s[0],s[1])}></h3><div class="chips">${s[2].map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('');
 $('#projgrid').innerHTML=PROJ.map((p,i)=>`<div class="card reveal"><span class="num">P·0${i+1}</span><h3 ${a(p[0],p[1])}></h3><p ${a(p[2],p[3])}></p><div class="chips">${p[4].map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('');
+$('#acadgrid').innerHTML=ACAD.map((p,i)=>`<div class="card reveal"><span class="num" ${a(p[5],p[6])}></span><h3 ${a(p[0],p[1])}></h3><p ${a(p[2],p[3])}></p><div class="chips">${p[4].map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('');
 const tl=l=>l.map(x=>`<div class="item reveal"><small ${a(x[0],x[1])}></small><h3 ${a(x[2],x[3])}></h3><em>${x[4]}</em>${x[5]?`<p ${a(x[5],x[6])}></p>`:''}</div>`).join('');
 $('#exp').innerHTML=tl(EXP);$('#edu').innerHTML=tl(EDU);
 $('#yr').textContent=new Date().getFullYear();
