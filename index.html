@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://yprudent-irambona.github.io/">
 <meta property="og:site_name" content="Yves Prudent Irambona">
 <meta property="og:title" content="Yves Prudent Irambona | Réseaux, systèmes et cybersécurité">
-<meta property="og:description" content="Plus de 10 ans en infrastructure et réseaux d’entreprise. Maîtrise en cybersécurité (UQO). Bilingue français/anglais. / 10+ years in enterprise infrastructure and networking. Cybersecurity master’s (UQO). Bilingual.">
+<meta property="og:description" content="Plus de 7 ans en infrastructure et réseaux d’entreprise. Maîtrise en cybersécurité (UQO). Bilingue français/anglais. / 7+ years in enterprise infrastructure and networking. Cybersecurity master’s (UQO). Bilingual.">
 <meta property="og:image" content="https://yprudent-irambona.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -103,6 +103,17 @@ textarea{min-height:130px;resize:vertical}
 .soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 footer{text-align:center;padding:40px 6vw;color:var(--mut);font-size:.82rem;border-top:1px solid var(--line)}
 
+/* ---------- Captures de projet (galerie + agrandissement) ---------- */
+.card.wide{grid-column:1/-1}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:18px}
+.shots button{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;transition:.3s}
+.shots button:hover{transform:translateY(-3px);border-color:var(--fg)}
+.shots img{display:block;width:100%;height:170px;object-fit:contain;background:#fff}
+.shots figcaption{font-size:.76rem;color:var(--mut);padding:7px 10px;background:var(--bg);text-align:left}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
+
 /* ---------- Animations au scroll ---------- */
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -130,13 +141,13 @@ footer{text-align:center;padding:40px 6vw;color:var(--mut);font-size:.82rem;bord
     <span class="tag"><b></b><span data-fr="Disponible · Gatineau, QC" data-en="Available · Gatineau, QC"></span></span>
     <h1>Yves Prudent<br>Irambona</h1>
     <p class="role" data-fr="Administrateur Réseaux &amp; Systèmes · Étudiant en cybersécurité (maîtrise)" data-en="Network &amp; Systems Administrator · Cybersecurity Master’s student"></p>
-    <p class="slogan" data-fr="Je conçois des infrastructures sûres, résilientes et prêtes pour demain." data-en="I build secure, resilient infrastructure that’s ready for what’s next."></p>
+    <p class="slogan" data-fr="J’administre et je sécurise des infrastructures fiables, au quotidien." data-en="I run and secure reliable infrastructure, day in and day out."></p>
     <div class="cta">
       <a class="btn p" href="#projects" data-fr="Voir mes projets" data-en="View my work"></a>
       <a class="btn" href="#contact" data-fr="Me contacter" data-en="Get in touch"></a>
     </div>
     <div class="stats">
-      <div><strong data-n="10">0</strong><span data-fr="ans d’expérience" data-en="years of experience"></span></div>
+      <div><strong data-n="7">0</strong><span data-fr="ans d’expérience en TI" data-en="years in IT"></span></div>
       <div><strong data-n="28">0</strong><span data-fr="agences migrées en SD-WAN" data-en="branches moved to SD-WAN"></span></div>
       <div><strong data-n="4">0</strong><span data-fr="langues parlées" data-en="languages spoken"></span></div>
     </div>
@@ -147,15 +158,15 @@ footer{text-align:center;padding:40px 6vw;color:var(--mut);font-size:.82rem;bord
   <span class="eyebrow reveal">01 — <span data-fr="À propos" data-en="About"></span></span>
   <div class="about reveal">
     <div>
-      <p data-fr="Plus de 10 ans à concevoir, administrer et moderniser des infrastructures informatiques d’entreprise : Microsoft, réseaux Cisco et Fortinet, virtualisation et sécurité." data-en="Over 10 years designing, managing and modernizing enterprise IT infrastructure: Microsoft, Cisco and Fortinet networking, virtualization and security."></p>
-      <p data-fr="J’ai participé à des projets d’envergure : consolidation Active Directory multi-sites, refonte LAN/WAN, migration DMVPN vers SD-WAN, plateformes VMware et reprise après sinistre. Plus récemment, j’ai soutenu Statistique Canada pendant le Recensement 2026." data-en="I’ve contributed to large-scale projects: multi-site Active Directory consolidation, LAN/WAN refresh, DMVPN to SD-WAN migration, VMware platforms and disaster recovery. Most recently, I supported Statistics Canada during the 2026 Census."></p>
+      <p data-fr="Plus de 7 ans à administrer, sécuriser et moderniser des infrastructures informatiques critiques en milieu bancaire : Microsoft, réseaux Cisco et Fortinet, virtualisation VMware et sécurité." data-en="Over 7 years managing, securing and modernizing critical IT infrastructure in banking: Microsoft, Cisco and Fortinet networking, VMware virtualization and security."></p>
+      <p data-fr="J’ai assuré au quotidien la disponibilité de l’infrastructure d’une banque de 28 agences, et piloté ou contribué à des projets d’envergure : consolidation Active Directory, Exchange hybride, refonte du centre de données, migration DMVPN vers SD-WAN, plateformes VMware et reprise après sinistre. J’ai aussi mis en place les contrôles techniques pour les certifications ISO 27001 et PCI DSS. Plus récemment, j’ai soutenu Statistique Canada pendant le Recensement 2026." data-en="I kept the infrastructure of a 28-branch bank running day to day, and led or contributed to large-scale projects: Active Directory consolidation, hybrid Exchange, data center redesign, DMVPN to SD-WAN migration, VMware platforms and disaster recovery. I also implemented the technical controls for ISO 27001 and PCI DSS certification. Most recently, I supported Statistics Canada during the 2026 Census."></p>
       <p data-fr="Vision : une infrastructure fiable, segmentée et automatisée, au service de la croissance de l’entreprise. Je poursuis actuellement une formation de maîtrise en cybersécurité." data-en="Vision: reliable, segmented and automated infrastructure that supports business growth. I’m currently pursuing Master’s-level training in cybersecurity."></p>
     </div>
     <div class="card">
       <span class="num" data-fr="LANGUES" data-en="LANGUAGES"></span>
       <div class="chips"><span class="chip" data-fr="Français" data-en="French"></span><span class="chip">Kirundi</span><span class="chip">Swahili</span><span class="chip" data-fr="Anglais" data-en="English"></span></div>
       <span class="num" style="display:block;margin-top:24px" data-fr="CERTIFICATIONS" data-en="CERTIFICATIONS"></span>
-      <div class="chips"><span class="chip">MongoDB for SQL Experts</span><span class="chip">Intro to AI &amp; Vector Search</span><span class="chip" data-fr="Qu’est-ce que le cryptage ?" data-en="What is encryption?"></span><span class="chip" data-fr="Gouvernance de l’Internet" data-en="Internet Governance"></span></div>
+      <div class="chips"><span class="chip">Microsoft Azure AI Fundamentals (AI-900)</span><span class="chip" data-fr="Azure Administrator (AZ-104) · formation complétée" data-en="Azure Administrator (AZ-104) · training completed"></span><span class="chip" data-fr="Analyse de données · NPower Canada" data-en="Data Analytics · NPower Canada"></span><span class="chip">MongoDB for SQL Experts</span><span class="chip">Intro to AI &amp; Vector Search</span><span class="chip" data-fr="Qu’est-ce que le cryptage ?" data-en="What is encryption?"></span><span class="chip" data-fr="Gouvernance de l’Internet" data-en="Internet Governance"></span></div>
     </div>
   </div>
 </section>
@@ -217,12 +228,12 @@ footer{text-align:center;padding:40px 6vw;color:var(--mut);font-size:.82rem;bord
 <script>
 /* ============ Données bilingues ============ */
 const SKILLS=[
- ["Réseau","Networking",["Cisco Catalyst","Cisco Nexus","SD-WAN","DMVPN","LAN / WAN","FortiGate","FortiManager"]],
- ["Sécurité","Security",["Cisco ISE","Firepower FMC","Fortinet","Segmentation","Contrôle d’accès"]],
- ["Systèmes","Systems",["Windows Server","Active Directory","DNS / DHCP / GPO","Exchange 2019","Exchange Online","Linux"]],
- ["Virtualisation & stockage","Virtualization & storage",["VMware vSphere","vCenter","SCVMM","Dell PowerEdge","Dell EMC Unity / VNX","ExaGrid","Veeam","SAN"]],
+ ["Réseau","Networking",["Cisco Catalyst","Cisco Nexus","Cisco ISR","SD-WAN","DMVPN","LAN / WAN","FortiGate","FortiManager"]],
+ ["Sécurité","Security",["Cisco ISE","Firepower FMC","Cisco ASA","Fortinet","MFA","Accès conditionnel Azure","ISO 27001","PCI DSS"]],
+ ["Systèmes","Systems",["Windows Server","Active Directory","DNS / DHCP / GPO","Exchange 2019","Microsoft 365","Azure","SCCM","Linux"]],
+ ["Virtualisation & stockage","Virtualization & storage",["VMware ESXi","vCenter","SCVMM","Dell PowerEdge","Dell EMC Unity / VNX","ExaGrid","Veeam","SAN"]],
  ["Supervision","Monitoring",["SolarWinds","Cisco Prime"]],
- ["Support & données","Support & data",["Niveau 2 / 3","Documentation","Analyse de données","MongoDB"]]
+ ["Gestion & support","Management & support",["Gestion de projets","Gestion des changements","Niveau 2 / 3","Documentation","Plans de continuité (PCA)","Analyse de données"]]
 ];
 const PROJ=[
  ["Refonte du réseau du centre de données","Data center network redesign","Remplacement des pare-feu Cisco ASA par des clusters haute disponibilité Cisco Firepower et FortiGate.","Replaced Cisco ASA firewalls with high-availability Cisco Firepower and FortiGate clusters.",["Firepower","FortiGate","HA"]],
@@ -232,8 +243,17 @@ const PROJ=[
  ["Reprise après sinistre (DR)","Disaster recovery (DR)","Plateforme DR avec VMware, Dell PowerEdge R730, Dell EMC VNX5200 et réplication Veeam.","DR platform built on VMware, Dell PowerEdge R730, Dell EMC VNX5200 and Veeam replication.",["Veeam","VNX5200","DR"]],
  ["Accès sécurisé : ACS vers ISE","Secure access: ACS to ISE","Migration de Cisco ACS vers Cisco ISE pour centraliser, sécuriser et auditer les accès aux équipements réseau.","Migrated Cisco ACS to Cisco ISE to centralize, secure and audit administrative access to network devices.",["Cisco ISE","AAA","Audit"]],
  ["Consolidation Active Directory","Active Directory consolidation","Nouveau plan d’adressage IP, préparation des migrations de serveurs et passage à Exchange 2019 en architecture hybride.","New IP addressing scheme, server migration prep and move to Exchange 2019 with a hybrid architecture.",["Active Directory","Exchange 2019","IPAM"]],
+ ["Haute disponibilité WAN : DMVPN","WAN high availability: DMVPN","Architecture Cisco DMVPN sur liaisons VSAT, MPLS et VPN Internet entre le siège et les 28 agences, avec remplacement des routeurs Cisco 1800/2800 par des Cisco ISR 4300.","Cisco DMVPN over VSAT, MPLS and Internet VPN links between headquarters and 28 branches, replacing Cisco 1800/2800 routers with Cisco ISR 4300.",["DMVPN","ISR 4300","VSAT / MPLS"]],
  ["Supervision centralisée","Centralized monitoring","Déploiement de Cisco Prime Infrastructure et SolarWinds pour superviser l’ensemble de l’infrastructure.","Deployed Cisco Prime Infrastructure and SolarWinds to monitor the whole infrastructure.",["SolarWinds","Cisco Prime"]]
 ];
+/* Projet avec captures : [src, légende FR, légende EN] */
+const SHOTS=[
+ ["img/ids-comparaison-modeles.png","Comparaison des modèles (test)","Model comparison (test)"],
+ ["img/ids-roc-zoom.png","Courbes ROC (zoom)","ROC curves (zoom)"],
+ ["img/ids-f1-par-famille.png","F1 par famille d’attaques","F1 by attack family"],
+ ["img/ids-matrice-stacking.png","Matrice de confusion du stacking","Stacking confusion matrix"]
+];
+const SHOWCASE=["Projet de session : système de détection d’intrusions sur CICIDS2017","Term project: intrusion detection system on CICIDS2017","Travail d’équipe présenté le 9 décembre 2026. Random Forest, XGBoost, Isolation Forest et CNN 1D, combinés par stacking et vote souple.","Team project presented on December 9, 2026. Random Forest, XGBoost, Isolation Forest and 1D CNN, combined with stacking and soft voting.",["Python","CICIDS2017","XGBoost","Random Forest","Stacking"],"Méthodes avancées en cybersécurité basée sur l’IA","Advanced AI-Based Cybersecurity Methods"];
 const ACAD=[
  ["Enquête forensique : image disque et captures réseau","Forensic investigation: disk image and network captures","Enquête sur un cas simulé : vérification de l’intégrité des preuves par empreintes MD5, récupération de fichiers (images, documents texte et Office) depuis l’image d’une clé USB avec Autopsy, FTK Imager et HxD, analyse de captures réseau dans Wireshark avec filtres FTP, puis corrélation des traces de la clé et du réseau pour reconstituer les faits.","Investigation of a simulated case: evidence integrity checked with MD5 hashes, file recovery (images, text and Office documents) from a USB disk image using Autopsy, FTK Imager and HxD, network capture analysis in Wireshark with FTP filters, then correlation of USB and network traces to reconstruct events.",["Autopsy","FTK Imager","HxD","Wireshark","MD5","PowerShell"],"Forensique numérique avancée et réponse aux incidents","Advanced Digital Forensics and Incident Response"],
  ["Détection d’intrusions : régression logistique et SVM","Intrusion detection: logistic regression and SVM","Classification binaire (trafic normal ou attaque) sur le jeu NSL-KDD (125 973 connexions). Comparaison de la régression logistique et de SVM (noyaux linéaire, RBF, polynomial), avec validation croisée et optimisation d’hyperparamètres. Meilleur résultat en validation croisée : SVM RBF, 96,8 % d’exactitude et 98,7 % de rappel.","Binary classification (normal vs. attack) on the NSL-KDD dataset (125,973 connections). Compared logistic regression and SVM (linear, RBF, polynomial kernels) using cross-validation and hyperparameter tuning. Best cross-validated result: RBF SVM with 96.8% accuracy and 98.7% recall.",["Python","scikit-learn","SVM","NSL-KDD"],"Méthodes avancées en cybersécurité basée sur l’IA","Advanced AI-Based Cybersecurity Methods"],
@@ -241,17 +261,17 @@ const ACAD=[
  ["Renseignement en sources ouvertes : Maltego et Shodan","Open-source intelligence: Maltego and Shodan","Travail d’équipe : installation de Maltego sur Kali Linux, tutoriels Maltego et Shodan, puis évaluation de l’exposition publique de deux organisations (domaines, DNS, services exposés) dans un cadre éthique strict, avec signalement responsable d’un risque détecté.","Team project: Maltego setup on Kali Linux, Maltego and Shodan tutorials, then assessment of two organizations’ public exposure (domains, DNS, exposed services) under strict ethical rules, with responsible disclosure of a risk found.",["Maltego","Shodan","OSINT","Kali Linux"],"CYB6033 · Renseignement sur les cybermenaces","CYB6033 · Cyber Threat Intelligence"]
 ];
 const EXP=[
- ["avr. – juil. 2026","Apr – Jul 2026","Intervieweur au soutien à la collecte (bilingue)","Collection Support Interviewer (Bilingual)","Statistique Canada","Entrevues téléphoniques pour des enquêtes nationales, suivi des non-réponses, respect strict de la confidentialité et de la sécurité de l’information fédérale.","Telephone interviews for national surveys, non-response follow-up, strict adherence to federal privacy and information security requirements."],
- ["janv. 2026 – présent","Jan 2026 – Present","Opérateur de production","Production Operator","flirt · Gatineau","Surveillance d’équipements automatisés, contrôle qualité, diagnostic de premier niveau et application des règles de santé-sécurité.","Monitoring automated equipment, quality checks, first-level diagnostics and health & safety procedures."],
- ["oct. 2023 – sept. 2025","Oct 2023 – Sep 2025","Responsable Infrastructure & Réseau","Infrastructure & Network Manager","BCB · Bujumbura","Disponibilité et performance de l’infrastructure, du réseau et de la sécurité ; pilotage des projets Microsoft, VMware, Cisco et Fortinet ; encadrement technique de l’équipe.","Availability and performance of infrastructure, network and security; led Microsoft, VMware, Cisco and Fortinet projects; technical guidance for the team."],
- ["déc. 2019 – oct. 2023","Dec 2019 – Oct 2023","Administrateur Systèmes & Réseaux","Systems & Network Administrator","BCB · Bujumbura","Windows Server, Active Directory, DNS, DHCP, GPO, Linux, équipements Cisco et Fortinet, support niveaux 2 et 3, documentation technique.","Windows Server, Active Directory, DNS, DHCP, GPO, Linux, Cisco and Fortinet gear, Level 2/3 support, technical documentation."],
- ["févr. 2016 – juin 2017","Feb 2016 – Jun 2017","Technicien support informatique","IT Support Technician","National Telecommunications Office","Installation de réseaux LAN/WAN cuivre et fibre optique, dépannage et maintenance préventive.","LAN/WAN installation on copper and fiber, troubleshooting and preventive maintenance."]
+ ["avr. – juil. 2026","Apr – Jul 2026","Agent de soutien aux opérations – soutien à la collecte","Operations Support Agent – Collection Support","Statistique Canada","Soutien aux opérations nationales du Recensement 2026 : qualité des données et service aux citoyens, dans le respect de la confidentialité de l’information fédérale.","Supported national 2026 Census operations: data quality and service to citizens, under federal information privacy rules."],
+ ["janv. 2026 – présent","Jan 2026 – Present","Opérateur de production","Production Operator","Flirt Drinks · Gatineau","Surveillance d’équipements automatisés, contrôle qualité, diagnostic de premier niveau et application des règles de santé-sécurité.","Monitoring automated equipment, quality checks, first-level diagnostics and health & safety procedures."],
+ ["oct. 2023 – sept. 2025","Oct 2023 – Sep 2025","Responsable Infrastructure & Réseau","Infrastructure & Network Manager","BCB (Bank of Africa) · Bujumbura","Disponibilité et performance de l’infrastructure, du réseau et de la sécurité ; pilotage des projets Microsoft, VMware, Cisco et Fortinet ; encadrement technique de l’équipe.","Availability and performance of infrastructure, network and security; led Microsoft, VMware, Cisco and Fortinet projects; technical guidance for the team."],
+ ["déc. 2019 – oct. 2023","Dec 2019 – Oct 2023","Administrateur Systèmes & Réseaux","Systems & Network Administrator","BCB (Bank of Africa) · Bujumbura","Administration Microsoft, VMware, Cisco et Fortinet, support niveaux 2 et 3, audit complet de l’infrastructure, remise en conformité des baies du siège et des 28 agences, documentation de l’architecture et des procédures.","Managed Microsoft, VMware, Cisco and Fortinet systems, Level 2/3 support, full infrastructure audit, cleanup of server racks at headquarters and 28 branches, architecture and procedure documentation."],
+ ["2014 – 2015","2014 – 2015","Technicien support informatique","IT Support Technician","Office National des Télécommunications · Burundi","Installation et maintenance LAN/WAN, déploiement de réseaux cuivre, fibre optique et antennes WiMAX, configuration de routeurs et commutateurs, dépannage.","LAN/WAN installation and maintenance, copper, fiber and WiMAX deployments, router and switch configuration, troubleshooting."]
 ];
 const EDU=[
  ["En cours","In progress","Maîtrise en informatique – Concentration en cybersécurité","Master’s in Computer Science – Cybersecurity concentration","Université du Québec en Outaouais (UQO)","Cours : Forensique numérique avancée et réponse aux incidents ; CYB6033 – Renseignement sur les cybermenaces et analyse de risques de cyberattaques ; Méthodes avancées en cybersécurité basée sur l’intelligence artificielle.","Courses: Advanced Digital Forensics and Incident Response; CYB6033 – Cyber Threat Intelligence and Cyberattack Risk Analysis; Advanced AI-Based Cybersecurity Methods."],
- ["déc. 2025 – mars 2026","Dec 2025 – Mar 2026","Analyste de données (CS niveau 5)","Data Analyst (Level 5 specialization)","NPower Canada","",""],
- ["2017 – 2019","2017 – 2019","Maîtrise, Réseaux informatiques et télécommunications","Master’s, Computer Networks & Telecommunications","ESGIS · Cotonou, Bénin","",""],
- ["2012 – 2017","2012 – 2017","Baccalauréat en informatique","Bachelor’s, Computer Science","Great Lakes University of Burundi","",""]
+ ["janv. – mars 2026","Jan – Mar 2026","Certificat en analyse de données","Data Analytics Certificate","NPower Canada","",""],
+ ["2017 – 2019","2017 – 2019","Maîtrise en systèmes, réseaux et sécurité","Master’s in Systems, Networks & Security","ESGIS · Cotonou, Bénin","",""],
+ ["2012 – 2017","2012 – 2017","Baccalauréat en informatique","Bachelor’s, Computer Science","Université des Grands Lacs · Burundi","",""]
 ];
 
 /* ============ Rendu ============ */
@@ -259,7 +279,8 @@ const a=(f,e)=>`data-fr="${f}" data-en="${e}"`;
 const $=s=>document.querySelector(s);
 $('#skillgrid').innerHTML=SKILLS.map((s,i)=>`<div class="card reveal"><span class="num">0${i+1}</span><h3 ${a(s[0],s[1])}></h3><div class="chips">${s[2].map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('');
 $('#projgrid').innerHTML=PROJ.map((p,i)=>`<div class="card reveal"><span class="num">P·0${i+1}</span><h3 ${a(p[0],p[1])}></h3><p ${a(p[2],p[3])}></p><div class="chips">${p[4].map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('');
-$('#acadgrid').innerHTML=ACAD.map((p,i)=>`<div class="card reveal"><span class="num" ${a(p[5],p[6])}></span><h3 ${a(p[0],p[1])}></h3><p ${a(p[2],p[3])}></p><div class="chips">${p[4].map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('');
+const S=SHOWCASE;
+$('#acadgrid').innerHTML=`<div class="card wide reveal"><span class="num" ${a(S[5],S[6])}></span><h3 ${a(S[0],S[1])}></h3><p ${a(S[2],S[3])}></p><div class="shots">${SHOTS.map(s=>`<button type="button" data-src="${s[0]}"><img src="${s[0]}" loading="lazy" alt="${s[1]}"><figcaption ${a(s[1],s[2])}></figcaption></button>`).join('')}</div><div class="chips">${S[4].map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`+ACAD.map((p,i)=>`<div class="card reveal"><span class="num" ${a(p[5],p[6])}></span><h3 ${a(p[0],p[1])}></h3><p ${a(p[2],p[3])}></p><div class="chips">${p[4].map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('');
 const tl=l=>l.map(x=>`<div class="item reveal"><small ${a(x[0],x[1])}></small><h3 ${a(x[2],x[3])}></h3><em>${x[4]}</em>${x[5]?`<p ${a(x[5],x[6])}></p>`:''}</div>`).join('');
 $('#exp').innerHTML=tl(EXP);$('#edu').innerHTML=tl(EDU);
 $('#yr').textContent=new Date().getFullYear();
@@ -295,7 +316,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.querySelectorAll('[data-n]').forEach(el=>{
   const n=+el.dataset.n,t0=performance.now()+1500;
-  (function step(t){const p=Math.min(Math.max((t-t0)/1400,0),1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(n==10?'+':'');if(p<1)requestAnimationFrame(step)})(performance.now());
+  (function step(t){const p=Math.min(Math.max((t-t0)/1400,0),1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(n==7?'+':'');if(p<1)requestAnimationFrame(step)})(performance.now());
 });
 
 /* ============ Glow qui suit la souris sur les cartes ============ */
@@ -324,6 +345,12 @@ addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight*1.2){$('#heroin'
     requestAnimationFrame(draw);
   })();
 })();
+
+/* ============ Agrandir une capture ============ */
+const lb=document.createElement('div');lb.id='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.shots button');if(b){lb.firstChild.src=b.dataset.src;lb.firstChild.alt=b.querySelector('img').alt;lb.classList.add('on')}});
+lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key=='Escape')lb.classList.remove('on')});
 
 /* ============ Formulaire → mailto ============ */
 $('#cf').onsubmit=e=>{e.preventDefault();const s=encodeURIComponent('Portfolio — '+$('#fn').value);const b=encodeURIComponent($('#fm').value+'\n\n— '+$('#fn').value+' ('+$('#fe').value+')');location.href='mailto:yveepru5@gmail.com?subject='+s+'&body='+b};
